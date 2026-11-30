@@ -1,0 +1,8 @@
+# Lint config. Run: make lint. The agent code is copied from three sibling rigs; lint only, no format,
+# so it stays diffable against its source.
+line-length = 120
+# gcp/ is GoogleCloudPlatform/devrel-demos code, kept identical to multi-agent-loop/codelab-complete.
+extend-exclude = ["gcp"]
+
+[lint.isort]
+known-first-party = ["common", "sigv4", "orchestrator", "researcher", "judge", "content_builder", "authenticated_httpx"]
