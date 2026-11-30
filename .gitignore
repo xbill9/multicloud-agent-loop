@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env
+.aws.env
+.azure.env
+.run/
+scratch/
