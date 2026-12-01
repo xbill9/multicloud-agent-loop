@@ -16,6 +16,7 @@ All three serve their agents over A2A 1.x.
 ```bash
 make install STACK=aws    # install that stack's packages into python3
 make up STACK=aws         # researcher :8001, judge :8002, content builder :8003
+make topic TOPIC=Curling  # run one topic through the loop and print the course
 make down
 make smoke                # start and check all three stacks, one after another
 ```

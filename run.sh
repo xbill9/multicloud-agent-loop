@@ -2,6 +2,7 @@
 # Run one stack's agents on this machine with the active python3.
 #   ./run.sh up <gcp|aws|maf>   start researcher 8001, judge 8002, content builder 8003 (gcp: orchestrator 8004)
 #   ./run.sh check              fetch each running agent's A2A card
+#   ./run.sh topic <topic>      run one topic through the running stack's orchestrator and print the course
 #   ./run.sh down               stop whatever is running
 # Logs and pids go to .run/.
 set -euo pipefail
@@ -68,9 +69,19 @@ check() {
   return $ok
 }
 
+topic() {
+  local stack
+  stack=$(cat "$RUN/stack" 2>/dev/null) || { echo "nothing running: make up STACK=..." >&2; exit 1; }
+  case $stack in
+    gcp) python3 gcp/topic.py "$@" ;;
+    *) (cd "$stack/agents" && python3 orchestrator.py "$@") ;;
+  esac
+}
+
 case ${1:-} in
   up) up "${2:-}" ;;
+  topic) shift; topic "${@:-Curling}" ;;
   check) check ;;
   down) down ;;
-  *) sed -n 2,6p "$0"; exit 2 ;;
+  *) sed -n 2,7p "$0"; exit 2 ;;
 esac

@@ -2,7 +2,7 @@
 
 ## Commands
 
-`make install STACK=gcp|aws|maf`, `make up STACK=...`, `make check`, `make down`, `make smoke` (all three stacks,
+`make install STACK=gcp|aws|maf`, `make up STACK=...`, `make check`, `make topic TOPIC=...` (model calls), `make down`, `make smoke` (all three stacks,
 no model calls), `make lint`, `make clean`. `run.sh` does the work; logs and pids are in `.run/`.
 
 ## Rules

@@ -1,7 +1,8 @@
 # The course-creator agents in three native frameworks: Google ADK, Strands on Bedrock, Microsoft Agent Framework.
-.PHONY: all help install up check down smoke lint clean
+.PHONY: all help install up check topic down smoke lint clean
 
 STACK ?= gcp
+TOPIC ?= Curling
 
 all: help
 
@@ -9,6 +10,7 @@ help:
 	@echo "make install STACK=gcp|aws|maf   install that stack's packages into the active python3"
 	@echo "make up STACK=gcp|aws|maf        start that stack's agents on ports 8001-8003 (gcp adds 8004)"
 	@echo "make check                       confirm each running agent serves its A2A card"
+	@echo "make topic TOPIC=Curling         run one topic through the running stack and print the course (model calls)"
 	@echo "make down                        stop the running stack"
 	@echo "make smoke                       up, check and down for all three stacks in turn (no model calls)"
 	@echo "make lint                        ruff check (offline)"
@@ -27,6 +29,9 @@ up:
 
 check:
 	./run.sh check
+
+topic:
+	./run.sh topic "$(TOPIC)"
 
 down:
 	./run.sh down
