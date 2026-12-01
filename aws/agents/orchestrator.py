@@ -66,6 +66,12 @@ def passed(state) -> bool:
     return verdict(state) == "pass"
 
 
+def researched(state) -> bool:
+    """Judge the research only if the researcher call worked; otherwise the graph stops there."""
+    node = state.results.get("researcher")
+    return node is not None and str(node.result).strip() != REMOTE_FAILURE
+
+
 def failed(state) -> bool:
     """Loop back only while rounds remain: ADK's LoopAgent stops after max_iterations."""
     return verdict(state) == "fail" and judge_runs(state) < MAX_ROUNDS
@@ -76,7 +82,7 @@ def build_graph():
     b.add_node(remote("researcher", "http://localhost:8001/"), "researcher")
     b.add_node(remote("judge", "http://localhost:8002/"), "judge")
     b.add_node(remote("content_builder", "http://localhost:8003/"), "content_builder")
-    b.add_edge("researcher", "judge")
+    b.add_edge("researcher", "judge", condition=researched)
     b.add_edge("judge", "researcher", condition=failed)
     b.add_edge("judge", "content_builder", condition=passed)
     b.add_edge("researcher", "content_builder", condition=passed)
