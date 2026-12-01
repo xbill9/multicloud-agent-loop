@@ -21,7 +21,7 @@ help:
 STRANDS := strands-agents @ git+https://github.com/waitasecant/harness-sdk@95477761ec3837f68ddf540bf5e766cf431fcaf1\#subdirectory=strands-py
 
 install:
-	python3 -m pip install -U -r $(STACK)/requirements.txt
+	python3 -m pip install -r $(STACK)/requirements.txt
 	@if [ "$(STACK)" = aws ]; then set -x; SETUPTOOLS_SCM_PRETEND_VERSION=1.66.0+pr3923 python3 -m pip install --no-deps "$(STRANDS)"; fi
 
 up:
