@@ -1,0 +1,5 @@
+INFO:researcher:web_search query='Curling' tries=2 status=completed blocked=False sources=11 secs=11.9
+INFO:researcher:web_search query='Photosynthesis' tries=1 status=completed blocked=False sources=11 secs=5.4
+INFO:researcher:web_search query='TCP congestion control' tries=1 status=completed blocked=False sources=11 secs=9.3
+INFO:researcher:web_search query='The French Revolution' tries=1 status=completed blocked=False sources=11 secs=5.2
+INFO:researcher:web_search query='Sourdough baking' tries=1 status=completed blocked=False sources=11 secs=7.1

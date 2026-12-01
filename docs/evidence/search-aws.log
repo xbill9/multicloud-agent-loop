@@ -1,0 +1,5 @@
+INFO:researcher:web_search query='Curling' sources=3 secs=2.8
+INFO:researcher:web_search query='Photosynthesis' sources=5 secs=2.9
+INFO:researcher:web_search query='TCP congestion control' sources=3 secs=2.9
+INFO:researcher:web_search query='The French Revolution' sources=3 secs=3.0
+INFO:researcher:web_search query='Sourdough baking' sources=7 secs=3.6

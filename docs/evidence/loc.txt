@@ -1,0 +1,4 @@
+stack  agents  orchestrator       serving+auth
+gcp       63            84                562
+aws      100           100                 88
+maf      125           146                102

@@ -1,0 +1,16 @@
+gcp	Curling	0	69.5
+gcp	Photosynthesis	0	35.7
+gcp	TCP congestion control	0	29.3
+gcp	The French Revolution	0	31.3
+gcp	Sourdough baking	0	78.3
+aws	Curling	0	17.1
+aws	Photosynthesis	0	13.2
+aws	TCP congestion control	0	17.0
+aws	The French Revolution	0	15.8
+aws	Sourdough baking	0	22.2
+maf	Curling	0	58.0
+maf	Photosynthesis	0	42.2
+maf	TCP congestion control	0	43.1
+maf	The French Revolution	0	36.0
+maf	Sourdough baking	0	37.5
+ALLDONE

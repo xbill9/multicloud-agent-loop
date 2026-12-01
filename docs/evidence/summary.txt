@@ -1,0 +1,26 @@
+stack topic                    exit  wall_s rounds verdicts               course_chars errors
+gcp   Curling                     0    69.5      1 pass                           5319      0
+gcp   Photosynthesis              0    35.7      1 pass                           4772      0
+gcp   TCP congestion control      0    29.3      1 pass                           5379      0
+gcp   The French Revolution       0    31.3      1 pass                           5983      0
+gcp   Sourdough baking            0    78.3      2 fail,pass                      6367      0
+aws   Curling                     0    17.1      1 pass                           6207      0
+aws   Photosynthesis              0    13.2      1 pass                           4410      0
+aws   TCP congestion control      0    17.0      1 pass                           6557      0
+aws   The French Revolution       0    15.8      1 pass                           5458      0
+aws   Sourdough baking            0    22.2      1 pass                           8091      0
+maf   Curling                     0    58.0      1 pass                           2099      0
+maf   Photosynthesis              0    42.2      1 pass                           4528      0
+maf   TCP congestion control      0    43.1      1 pass                           3481      0
+maf   The French Revolution       0    36.0      1 pass                           4073      0
+maf   Sourdough baking            0    37.5      1 pass                           3678      0
+
+stack runs exit0 course pass_r1 rounds_mean wall_med wall_min wall_max errors
+gcp      5     5      5       4        1.20     35.7     29.3     78.3      0
+aws      5     5      5       5        1.00     17.0     13.2     22.2      0
+maf      5     5      5       5        1.00     42.2     36.0     58.0      0
+
+all stacks: 15 of 15 exited 0, 15 of 15 wrote a course, 14 of 15 passed on the first round, 0 errors
+gcp: 4 of 5 passed on the first round
+aws: 5 of 5 passed on the first round
+maf: 5 of 5 passed on the first round

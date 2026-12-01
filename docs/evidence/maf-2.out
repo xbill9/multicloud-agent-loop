@@ -1,0 +1,64 @@
+2026-12-01 13:30:21,439 agent_framework._workflows._validation Dead-end executors detected (no outgoing edges): ['content_builder']. Verify these are intended as final nodes in the workflow.
+2026-12-01 13:30:21,443 agent_framework._workflows._runner Starting superstep 1
+2026-12-01 13:30:40,852 agent_framework._workflows._runner Completed superstep 1
+2026-12-01 13:30:40,852 agent_framework._workflows._runner Starting superstep 2
+2026-12-01 13:30:46,045 orchestrator round=1 research_chars=2051 verdict=pass feedback='The provided research findings offer a fundamental overview of TCP congestion control, including its key phases, mechanisms, and references to relevant RFCs and educational resources. However, to create a high-quality course, additional content would enhance the curriculum. Consider including practi'
+2026-12-01 13:30:46,045 agent_framework._workflows._runner Completed superstep 2
+2026-12-01 13:30:46,045 agent_framework._workflows._runner Starting superstep 3
+2026-12-01 13:31:02,899 agent_framework._workflows._runner Completed superstep 3
+2026-12-01 13:31:02,899 agent_framework._workflows._runner Workflow completed after 3 supersteps
+total_s=41.5 order=['researcher', 'judge', 'content_builder'] verdicts=['pass']
+  researcher         19.4 s
+  judge               5.2 s
+  content_builder    16.9 s
+
+# Understanding TCP Congestion Control
+
+## Table of Contents
+1. Introduction to TCP Congestion Control
+2. Phases of Congestion Control
+   - Slow Start
+   - Congestion Avoidance
+   - Congestion Detection
+   - Additive Increase/Multiplicative Decrease (AIMD)
+3. Additional Mechanisms
+   - Fast Retransmit and Fast Recovery
+4. TCP Congestion Control Algorithms
+5. Further Reading and Resources
+
+---
+
+## Introduction to TCP Congestion Control
+
+After diving into the core concept of managing data transmission and learning about the congestion window (CWND), it's time to explore the phases and algorithms involved in TCP congestion control. This process is crucial for ensuring reliable data communication over networks.
+
+## Phases of Congestion Control
+
+### Slow Start
+The journey begins with Slow Start, where the CWND starts small and exponentially increases with each acknowledgment (ACK) received. This phase allows the sender to quickly ascertain the network's capacity. As the CWND grows, so does the speed at which data is transmitted.
+
+### Congestion Avoidance
+As the CWND reaches a defined threshold known as the slow-start threshold (ssthresh), the growth slows and becomes linear. This methodical increase in the CWND prevents network congestion by adding more data cautiously, ensuring stability and efficiency in data transmission.
+
+### Congestion Detection
+Congestion is typically indicated by packet loss, detected through retransmissions or duplicate ACKs. These signs prompt the halving of the CWND and a return to a new Slow Start phase, albeit from a lower ssthresh. This adaptive approach helps in managing congestion proactively and maintaining optimal network performance.
+
+### Additive Increase/Multiplicative Decrease (AIMD)
+
+AIMD forms the backbone of TCP congestion control, alternating between a slow additive increase and a rapid multiplicative decrease. This dichotomy strives to balance exploiting maximum bandwidth without overwhelming the network. Incremental adjustments are made during periods of congestion absence, while major reductions occur upon detecting congestion.
+
+## Additional Mechanisms
+
+Beyond the foundational elements, TCP employs Fast Retransmit and Fast Recovery to address packet loss swiftly. Fast Retransmit immediately sends an additional copy of the lost packet without waiting for the slow retransmission timer, whereas Fast Recovery suspends the cumulative acknowledgment commitment to avoid a second packet loss, allowing faster recovery.
+
+## TCP Congestion Control Algorithms
+
+Several algorithms enhance TCP's efficiency, each tailored to specific network environments. These include Reno, New Reno, BIC, and CUBIC. These variations ensure TCP's robustness across diverse network conditions, optimizing data flow and network performance. Moreover, the underlying principles of congestion control are well-documented in RFC 5681, RFC 2581, and additional resources like GeeksforGeeks and Wikipedia.
+
+## Further Reading and Resources
+
+For an in-depth exploration of TCP congestion control, RFCs (Request for Comments) offer comprehensive guidelines and insights, while educational platforms such as GeeksforGeeks and specialized system books provide a broader understanding. These resources make it possible to grasp the intricacies of TCP congestion control and its application in real-world scenarios.
+
+---
+
+Feel free to ask for a more detailed dive into any specific phase or algorithm, and I'll be happy to assist further!

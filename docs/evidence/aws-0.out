@@ -1,0 +1,139 @@
+status=Status.COMPLETED total_s=14.9 order=['researcher', 'judge', 'content_builder']
+  researcher          6.4 s
+  judge               1.5 s  round=1 verdict=pass reply='{"status":"pass","feedback":"The provided research findings offer a comprehensive overview of curling, covering essentia'
+  content_builder     7.0 s
+
+# **Module 3: Understanding Curling – Strategy, Gameplay, and History**
+
+## **Introduction to Curling**
+
+Curling is a captivating winter sport that blends strategy, precision, and teamwork on a sheet of ice. Originating in 16th-century Scotland, it has grown into an Olympic and Paralympic discipline, enjoyed globally for its unique blend of physical skill and tactical depth. In this module, we will explore the fundamental elements of curling — from basic gameplay and scoring to advanced techniques and historical evolution — providing you with a comprehensive understanding of this elegant ice sport.
+
+---
+
+## **Basic Gameplay Overview**
+
+Curling is played between two teams, each consisting of **four players**. The objective is simple yet strategically rich: slide granite stones on ice toward a target area known as *the house*, and score points by placing your stones closest to the center of this target.
+
+### **Key Components of the Game**
+
+- **Stones (Rocks):**  
+  Each team has **eight granite stones**, also referred to as *rocks*. These stones weigh between 38 and 44 kilograms (84–98 lbs) and are designed to glide smoothly across the ice.
+
+- **The House:**  
+  The house is the scoring target marked by concentric circles etched into the ice. It consists of:
+  - **Outer Circle (12-foot ring)**
+  - **Middle Circle (8-foot ring)**
+  - **Inner Circle (4-foot ring)**
+  - **Button:** The exact center of the house, crucial for scoring.
+
+- **Ends:**  
+  A curling match is divided into **ends** — similar to innings in baseball. Most games consist of **eight or ten ends**. At the conclusion of each end, teams tally points based on stone placement.
+
+---
+
+## **Scoring System**
+
+Scoring in curling is both straightforward and deeply strategic. Points are awarded at the end of each round based on stone positions relative to the button.
+
+### **How Points Are Earned**
+
+- At the conclusion of an end, each team counts how many of **their stones** are **closer to the button** than the **opposing team’s nearest stone**.
+- The team with the stone **closest to the button** scores points for **all of their stones** that are nearer than the rival team's closest stone.
+- If neither team has a stone near the button, **no points** are scored for that end.
+- The team leading after the final end wins the game. If the score is tied after the last scheduled end, an **extra end** is played until a winner emerges.
+
+---
+
+## **Core Techniques in Curling**
+
+Curling is not just about sliding stones — it’s about controlling their path and trajectory with skill and precision. Two key techniques define the sport.
+
+### **1. Curling the Stone**
+
+- When a player releases a stone, they can impart a gentle **rotation** (or “curl”) on it by twisting their body and broom at release.
+- This rotation causes the stone to **curve** along the ice — a phenomenon known as *curl*.
+- The amount of curl depends on:
+  - The **angle of release**
+  - The **speed** of the stone
+  - The **ice conditions**
+
+### **2. Sweeping**
+
+- While a stone is in motion, teammates **sweep the ice** in front of it using curved brooms or synthetic tools.
+- Sweeping **reduces friction**, allowing the stone to:
+  - Travel **farther**
+  - Move in a **straighter line**
+- Sweeping is both a **physical act** and a **strategic decision**, as it influences the final resting place of the stone.
+
+---
+
+## **Strategic Elements**
+
+Curling is often described as “**chess on ice**” due to its strategic depth. Players must consider:
+
+- **Stone placement** for scoring and defense
+- **Line and distance** of each stone
+- **Team positioning** and sweeping decisions
+- **Opposing team’s strategy** and how to counter it
+
+Skilled curlers think several ends ahead, planning not only where to place their stones but also how to force the opponent into unfavorable positions.
+
+---
+
+## **History and Evolution of Curling**
+
+### **Origins in Scotland**
+
+Curling has deep roots in **16th-century Scotland**, where farmers used stones and sticks on frozen ponds to pass the time during long winters. The sport was initially a recreational activity but gradually evolved into a competitive discipline.
+
+### **Modern Development**
+
+- By the **20th century**, curling began to organize into formal competitions.
+- It became an **Olympic sport** in **1998** (Nagano Winter Olympics), marking a major milestone in its global recognition.
+- Today, curling includes several disciplines:
+  - **Men’s Curling**
+  - **Women’s Curling**
+  - **Mixed Doubles Curling**
+  - **Wheelchair Curling** (Paralympic event)
+
+### **Global Reach**
+
+Curling is now played in over **60 countries**, with strong competitive scenes in:
+- Canada (considered the strongest nation in curling)
+- Sweden
+- Norway
+- Switzerland
+- Japan
+- United States
+
+The **World Curling Federation** (formerly the World Curling Federation) governs the international sport, organizing world championships and overseeing rule development.
+
+---
+
+## **Why Curling Matters**
+
+Curling is more than just a winter sport — it’s a test of:
+- **Precision** — delivering stones with accuracy
+- **Teamwork** — coordinating sweeps and strategy
+- **Strategy** — planning several moves ahead
+- **Adaptability** — adjusting to changing ice conditions
+
+Its unique blend of physical and mental challenges makes curling a compelling and intellectually stimulating sport.
+
+---
+
+## **Conclusion**
+
+In this module, we’ve explored the essence of curling — from its basic rules and gameplay to its advanced techniques and rich history. Whether you’re a spectator, aspiring player, or simply curious about winter sports, understanding curling opens the door to appreciating one of the most strategic and team-oriented games on ice.
+
+---
+
+## **Further Exploration**
+
+To deepen your knowledge, consider exploring the following authoritative sources:
+- [Wikipedia – Curling](https://en.wikipedia.org/wiki/Curling)
+- [World Curling Federation – About Curling](https://worldcurling.org/about/curling/)
+- [Curling Canada – About Curling](https://www.curling.ca/about-us/about-curling/)
+
+These resources provide detailed rules, tournament structures, and historical insights that can further enrich your understanding of the sport.
