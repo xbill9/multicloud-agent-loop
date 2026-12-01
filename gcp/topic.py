@@ -26,11 +26,20 @@ def main(topic: str) -> None:
                 "invocation_id": str(uuid.uuid4()),
             },
         ).json()
+    # The orchestrator reports each remote agent's reply twice, as identical events; print each once.
+    seen, rounds = set(), 0
     for event in events:
         texts = [p["text"] for p in (event.get("content") or {}).get("parts", []) if p.get("text")]
-        if texts:
-            print(f"--- {event.get('author')}")
-            print("\n".join(texts))
+        key = (event.get("author"), "\n".join(texts))
+        if not texts or key in seen:
+            continue
+        seen.add(key)
+        label = key[0]
+        if label == "judge":
+            rounds += 1
+            label = f"judge round={rounds}"
+        print(f"--- {label}")
+        print(key[1])
 
 
 if __name__ == "__main__":
