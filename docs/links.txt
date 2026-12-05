@@ -1,0 +1,7 @@
+# Destination URLs for the LinkedIn and Slack posts. PENDING fails the run on purpose.
+devto      = https://dev.to/xbill/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-216f
+devto-aws  = https://dev.to/aws-builders/one-research-loop-on-three-native-agent-stacks-google-adk-strands-and-microsoft-agent-framework-1479
+builder    = PENDING
+medium     = PENDING
+linkedin   = PENDING
+repo       = https://github.com/xbill9/multicloud-agent-loop

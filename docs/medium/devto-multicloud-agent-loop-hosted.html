@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared</title>
+  <meta name="description" content="The same researcher, judge and course builder loop on Google ADK with Gemini on Vertex AI, Strands with Nova 2 Lite on Bedrock, and Microsoft Agent Framework with Phi-4-mini on Azure AI Foundry. All three speak A2A 1.x, run from one repository on the python3 you already have, and take the same five topics end to end." />
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Roboto,'Liberation Sans',Arial,sans-serif;
+         font-size:18px;line-height:1.58;max-width:42em;color:#242424;}
+    h1,h2,h3,h4{font-weight:700;line-height:1.25;margin-top:1.8em;}
+    h4{font-size:1.25em;}
+    img{max-width:100%;height:auto;display:block;margin:1.6em 0;}
+    pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;
+        padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;}
+    code{font-family:'Liberation Mono',Menlo,Consolas,monospace;}
+    :not(pre)>code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:.9em;}
+    blockquote{border-left:3px solid #ddd;margin-left:0;padding-left:1em;color:#555;}
+    hr{border:0;border-top:1px solid #e6e6e6;margin:2.4em 0;}
+  </style>
+</head>
+<body>
+<p>This article provides a step by step comparison of one multi-agent
+system built natively on three clouds. A researcher searches the web, a
+judge passes or fails the research for up to three rounds, and a content
+builder turns the approved research into a course. The same loop runs on
+Google ADK with Gemini on Vertex AI, on Strands Agents with Amazon Nova
+2 Lite on Bedrock, and on Microsoft Agent Framework with Phi-4-mini on
+Azure AI Foundry, side by side in one repository, and each stack takes
+the same five topics end to end.</p>
+<figure><img src="https://raw.githubusercontent.com/xbill9/multicloud-agent-loop/main/docs/medium/img/devto-cover.5eb3b6ca.jpg" alt="One Research Loop on Three Native Agent Stacks: Google ADK, Strands and Microsoft Agent Framework Compared" /></figure>
+<p>Repository: <a
+href="https://github.com/xbill9/multicloud-agent-loop">https://github.com/xbill9/multicloud-agent-loop</a></p>
+<hr />
+<h4 id="what-is-being-compared">What Is Being Compared?</h4>
+<p>The loop comes from Google's ADK 2.0 and A2A codelab, updated in <a
+href="https://github.com/xbill9/multi-agent-loop">multi-agent-loop</a>.
+It was ported to AWS in <a
+href="https://github.com/xbill9/strands-bedrock-research-loop">strands-bedrock-research-loop</a>
+and to Azure in <a
+href="https://github.com/xbill9/maf-azure-research-loop">maf-azure-research-loop</a>.
+This repository holds the agent code from all three, so the
+configurations can be read and run next to each other.</p>
+<p>Every stack keeps the same prompts, the same
+<code>JudgeFeedback</code> schema (<code>status</code> pass or fail,
+plus <code>feedback</code>) and the same three-round limit. Every agent
+is its own A2A 1.x service: researcher on port 8001, judge on 8002,
+content builder on 8003.</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/multicloud-agent-loop/main/docs/medium/img/devto-multicloud-agent-loop-table-1.png"
+alt="Table: Folder, Framework, Model, Web search" /></p>
+<hr />
+<h4 id="at-this-point-you-should-have">At This Point You Should
+Have</h4>
+<ul>
+<li><code>python3</code> on your machine. No Docker and no virtualenv
+are needed.</li>
+<li>For the stack you run, a cloud sign-in:
+<code>gcloud auth application-default login</code>,
+<code>aws login</code> or <code>az login</code>.</li>
+<li>For Azure, a Foundry account with a <code>Phi-4-mini-instruct</code>
+deployment and a <code>gpt-4.1-mini</code> deployment.
+<code>make foundry</code> in maf-azure-research-loop creates both.</li>
+<li><code>.env</code> copied from <code>.env.example</code>, with the
+project, region and endpoints for each stack.</li>
+</ul>
+<p>The versions used throughout:</p>
+<pre class="plaintext"><code>Python 3.14.7
+a2a-sdk                                    1.4.0
+agent-framework-a2a                        1.0.0b261112
+agent-framework-core                       1.26.0
+agent-framework-openai                     1.18.2
+azure-identity                             1.27.0
+boto3                                      1.44.16
+google-adk                                 2.15.1
+google-genai                               2.34.0
+openai                                     3.60.0
+strands-agents                             1.66.0+pr3923</code></pre>
+<hr />
+<h4 id="step-1--install-each-stack-into-one-python">Step 1 — Install
+Each Stack Into One Python</h4>
+<p>Each stack has its own <code>requirements.txt</code>, and
+<code>make install</code> puts it into the active
+<code>python3</code>:</p>
+<pre class="bash"><code>make install STACK=gcp
+make install STACK=aws
+make install STACK=maf</code></pre>
+<p>All three share one interpreter, so their pins have to agree. Strands
+is installed from pull request #3923, the A2A 1.x migration, with
+<code>--no-deps</code>, and its other requirements are listed in
+<code>aws/requirements.txt</code>. <code>make install</code> runs
+without <code>-U</code>, so installing one stack leaves the versions
+another stack already has in place.</p>
+<hr />
+<h4 id="mag_right-tip-two-pins-collide-in-a-shared-interpreter">🔎 Tip:
+Two Pins Collide in a Shared Interpreter</h4>
+<p>The Strands build pins <code>watchdog&lt;7</code> for its optional
+tool-folder reloader, and google-adk needs <code>watchdog&gt;=7</code>.
+A plain install of Strands downgrades watchdog and breaks ADK.
+Installing Strands with <code>--no-deps</code> keeps watchdog on
+7.x.</p>
+<p>google-adk also caps <code>opentelemetry-api</code> and
+<code>opentelemetry-sdk</code> at 1.45.2. An upgrade-everything install
+moves them past the cap. Leave out <code>-U</code> and both frameworks
+import.</p>
+<hr />
+<h4 id="step-2--start-each-stack-and-check-its-agent-cards">Step 2 —
+Start Each Stack and Check Its Agent Cards</h4>
+<p><code>run.sh</code> starts one stack's agents as plain processes,
+logs to <code>.run/</code>, and fetches each A2A agent card. The stacks
+share ports, so <code>make smoke</code> starts and checks each in
+turn:</p>
+<pre class="bash"><code>make smoke
+gcp researcher UP   http://localhost:8001/a2a/agent/.well-known/agent-card.json
+gcp judge UP   http://localhost:8002/a2a/agent/.well-known/agent-card.json
+gcp content_builder UP   http://localhost:8003/a2a/agent/.well-known/agent-card.json
+gcp orchestrator UP   http://localhost:8004
+aws researcher UP   http://localhost:8001/.well-known/agent-card.json
+aws judge UP   http://localhost:8002/.well-known/agent-card.json
+aws content_builder UP   http://localhost:8003/.well-known/agent-card.json
+maf researcher UP   http://localhost:8001/.well-known/agent-card.json
+maf judge UP   http://localhost:8002/.well-known/agent-card.json
+maf content_builder UP   http://localhost:8003/.well-known/agent-card.json
+smoke OK</code></pre>
+<p>The card paths already show one difference. ADK serves A2A under
+<code>/a2a/agent</code>; Strands and MAF serve it at the root.</p>
+<hr />
+<h4 id="step-3--compare-the-researchers">Step 3 — Compare the
+Researchers</h4>
+<p>Each researcher has the same instruction and a different route to the
+web.</p>
+<p>ADK hands Gemini the built-in search tool:</p>
+<pre class="python"><code>researcher = Agent(
+    name=&quot;researcher&quot;,
+    model=MODEL,
+    description=&quot;Gathers information on a topic using Google Search.&quot;,
+    instruction=&quot;&quot;&quot;...&quot;&quot;&quot;,
+    tools=[google_search],
+)</code></pre>
+<p>Strands wraps Bedrock's <code>nova_grounding</code> system tool in an
+ordinary <code>@tool</code>, because Strands would otherwise try to run
+<code>nova_grounding</code> locally. The tool calls Converse directly
+and returns the text with its cited URLs:</p>
+<pre class="python"><code>@tool
+def web_search(query: str) -&gt; str:
+    resp = _bedrock.converse(
+        modelId=MODEL_ID,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;text&quot;: query}]}],
+        toolConfig={&quot;tools&quot;: [{&quot;systemTool&quot;: {&quot;name&quot;: &quot;nova_grounding&quot;}}]},
+    )</code></pre>
+<p>Hosted Phi-4-mini makes no tool calls, so the MAF researcher searches
+before the model turn. An <code>AgentMiddleware</code> runs one
+Responses API call with Foundry's <code>web_search</code> tool on
+<code>gpt-4.1-mini</code> and puts the results into the request
+message:</p>
+<pre class="python"><code>class SearchFirst(AgentMiddleware):
+    async def process(self, context: AgentContext, call_next) -&gt; None:
+        for i in range(len(context.messages) - 1, -1, -1):
+            m = context.messages[i]
+            if m.role == &quot;user&quot; and m.text:
+                results = await asyncio.to_thread(web_search, query_for(m.text))
+                context.messages[i] = Message(
+                    &quot;user&quot;, [f&quot;{m.text}\n\nWeb search results for this request:\n\n{results}&quot;]
+                )
+                break
+        await call_next()</code></pre>
+<hr />
+<h4 id="step-4--compare-the-judges">Step 4 — Compare the Judges</h4>
+<p>The judge's reply drives the loop, so each stack has to get
+<code>JudgeFeedback</code> out of its model.</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/multicloud-agent-loop/main/docs/medium/img/devto-multicloud-agent-loop-table-2.png"
+alt="Table: Stack, How the judge returns JudgeFeedback" /></p>
+<p>The MAF judge carries the extra line because hosted Phi-4-mini
+accepts JSON mode and rejects a JSON schema:</p>
+<pre class="python"><code>    Reply with one JSON object with exactly two keys: &quot;status&quot; (&quot;pass&quot; or &quot;fail&quot;) and &quot;feedback&quot;.
+    &quot;&quot;&quot;,
+    default_options={&quot;response_format&quot;: {&quot;type&quot;: &quot;json_object&quot;}},</code></pre>
+<hr />
+<h4 id="step-5--compare-the-loops">Step 5 — Compare the Loops</h4>
+<p>ADK composes the loop from agents. <code>LoopAgent</code> runs
+researcher, judge and a small <code>EscalationChecker</code> that
+escalates on a pass; <code>SequentialAgent</code> runs the content
+builder after it:</p>
+<pre class="python"><code>research_loop = LoopAgent(
+    name=&quot;research_loop&quot;,
+    sub_agents=[researcher, judge, escalation_checker],
+    max_iterations=3,
+)
+root_agent = SequentialAgent(
+    name=&quot;course_creation_pipeline&quot;,
+    sub_agents=[research_loop, content_builder],
+)</code></pre>
+<p>Strands draws it as a graph. Conditional edges read the judge's
+latest reply, and the round limit sits on the fail edge:</p>
+<pre class="python"><code>b.add_edge(&quot;researcher&quot;, &quot;judge&quot;, condition=researched)
+b.add_edge(&quot;judge&quot;, &quot;researcher&quot;, condition=failed)
+b.add_edge(&quot;judge&quot;, &quot;content_builder&quot;, condition=passed)
+b.add_edge(&quot;researcher&quot;, &quot;content_builder&quot;, condition=passed)</code></pre>
+<p>MAF builds a workflow of executors that pass typed messages. The
+verdict and the round number travel as fields of a <code>Verdict</code>
+dataclass, and the edges test them:</p>
+<pre class="python"><code>WorkflowBuilder(start_executor=research, max_iterations=2 * MAX_ROUNDS + 2)
+    .add_edge(research, judge)
+    .add_edge(judge, research, condition=failed)
+    .add_edge(judge, build, condition=passed)
+    .build()</code></pre>
+<p>The ADK orchestrator is itself an ADK server on port 8004, and a
+topic goes in through its <code>/run</code> endpoint. The Strands and
+MAF orchestrators are scripts that take the topic on the command
+line.</p>
+<hr />
+<h4 id="step-6--compare-how-each-agent-is-served-over-a2a">Step 6 —
+Compare How Each Agent Is Served Over A2A</h4>
+<p><img src="https://raw.githubusercontent.com/xbill9/multicloud-agent-loop/main/docs/medium/img/devto-multicloud-agent-loop-table-3.png"
+alt="Table: Stack, Server, Card path" /></p>
+<p>ADK 2 would mount A2A under the agent's folder name, so
+<code>adk_app.py</code> mounts it at <code>/a2a/agent</code> itself,
+where the codelab's orchestrator expects it. Strands generates the card.
+MAF takes the card as written, including its skills and protocol
+version.</p>
+<hr />
+<h4 id="mag_right-tip-a-failed-remote-call-can-look-like-a-reply">🔎
+Tip: A Failed Remote Call Can Look Like a Reply</h4>
+<p>When a remote agent's task fails, Strands' <code>A2AAgent</code>
+returns the text <code>Agent execution failed</code> as an ordinary
+reply, and MAF's <code>A2AAgent</code> returns the task's last history
+entry, which is the caller's own prompt. Read as a judge verdict, either
+one parses as a fail and starts another research round.</p>
+<p>Both orchestrators here check for it. Strands treats
+<code>Agent execution failed</code> as an error verdict that matches
+neither edge, so the graph stops and <code>main</code> exits 1. MAF
+reads the task state and raises:</p>
+<pre class="python"><code>for raw in reply.raw_representation or []:
+    state = getattr(getattr(raw, &quot;status&quot;, None), &quot;state&quot;, None)
+    if state in (TaskState.TASK_STATE_FAILED, TaskState.TASK_STATE_REJECTED, TaskState.TASK_STATE_CANCELED):
+        raise RemoteFailure(f&quot;{agent.name} task {TaskState.Name(state)}&quot;)</code></pre>
+<hr />
+<h4 id="step-7--run-the-same-five-topics-through-each-stack">Step 7 —
+Run the Same Five Topics Through Each Stack</h4>
+<p>Five topics went through each stack, one run each, one stack at a
+time on the same workstation: Curling, Photosynthesis, TCP congestion
+control, The French Revolution and Sourdough baking. Each run is
+<code>./run.sh topic "&lt;topic&gt;"</code>, timed from the shell. A
+script parses every saved output for the exit code, the judge verdicts,
+the course length and any crash or remote-failure message:</p>
+<pre class="bash"><code>python3 docs/evidence/parse.py
+stack runs exit0 course pass_r1 rounds_mean wall_med wall_min wall_max errors
+gcp      5     5      5       4        1.20     35.7     29.3     78.3      0
+aws      5     5      5       5        1.00     17.0     13.2     22.2      0
+maf      5     5      5       5        1.00     42.2     36.0     58.0      0</code></pre>
+<p>Every run exited 0 and wrote a course. 14 of 15 passed on the first
+round; GCP's Sourdough baking run failed once and passed on the second
+round.</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/multicloud-agent-loop/main/docs/medium/img/devto-multicloud-agent-loop-table-4.png"
+alt="Table: Stack, Median seconds, Range (s), First-round pass, Course characters" /></p>
+<p>The two GCP runs over 60 s are Curling at 69.5 s and Sourdough baking
+at 78.3 s, the second-round run.</p>
+<hr />
+<h4 id="step-8--where-the-time-goes">Step 8 — Where the Time Goes</h4>
+<p>The Strands and MAF orchestrators print each stage's seconds. Medians
+over the five runs:</p>
+<pre class="bash"><code>python3 docs/evidence/stages.py
+aws researcher       n=5 median=7.3 min=5.8 max=9.4
+aws judge            n=5 median=1.1 min=1.1 max=1.5
+aws content_builder  n=5 median=5.8 min=4.0 max=10.3
+maf researcher       n=5 median=14.8 min=10.2 max=24.1
+maf judge            n=5 median=3.8 min=3.5 max=20.9
+maf content_builder  n=5 median=20.3 min=11.3 max=22.7</code></pre>
+<p>On MAF the content builder takes the longest. On Strands the
+researcher takes the longest, and the judge answers in about a second.
+The ADK orchestrator does not report per-stage times.</p>
+<hr />
+<h4 id="mag_right-tip-azures-content-filter-can-block-a-bare-topic">🔎
+Tip: Azure's Content Filter Can Block a Bare Topic</h4>
+<p>The MAF researcher logs each search. Curling needed two tries:</p>
+<pre class="plaintext"><code>INFO:researcher:web_search query=&#39;Curling&#39; tries=2 status=completed blocked=False sources=11 secs=11.9
+INFO:researcher:web_search query=&#39;Photosynthesis&#39; tries=1 status=completed blocked=False sources=11 secs=5.4</code></pre>
+<p>Azure's default content filter blocks some result sets for a bare
+topic. The researcher retries with the topic phrased as a research
+request, and that search went through.</p>
+<hr />
+<h4 id="step-9--compare-the-amount-of-code">Step 9 — Compare the Amount
+of Code</h4>
+<p>Non-blank, non-comment Python lines per stack:</p>
+<pre class="bash"><code>docs/evidence/loc.sh
+stack  agents  orchestrator       serving+auth
+gcp       63            84                562
+aws      100           100                 88
+maf      125           146                102</code></pre>
+<p>ADK defines the three agents in the fewest lines. Its serving and
+auth code is the codelab's own <code>adk_app.py</code> and
+<code>authenticated_httpx.py</code>, which carry the ADK server's
+command-line options, Cloud Trace and Cloud Logging settings, Google
+identity-token auth for Cloud Run, and the A2A mount. The MAF agents
+carry the most code, for the search middleware and the instructions that
+have to go into the request message for Phi-4-mini.</p>
+<hr />
+<h4 id="compare-and-contrast">Compare and Contrast</h4>
+<p><img src="https://raw.githubusercontent.com/xbill9/multicloud-agent-loop/main/docs/medium/img/devto-multicloud-agent-loop-table-5.png"
+alt="Table: ADK on Vertex AI, Strands on Bedrock, MAF on Azure" /></p>
+<hr />
+<h4 id="so-which-one">So, Which One?</h4>
+<p>🥇 Strands on Bedrock ran every topic fastest and passed each on the
+first round; its model calls tools and takes a schema, so the agents
+port with little change. Its A2A 1.x support comes from an unmerged pull
+request. 🥈 ADK on Vertex AI needs the least agent code, with search and
+the loop built in, and it was the only stack to send research back in
+this set. 🥉 MAF on Azure has A2A 1.x in a published package and the
+clearest loop, with the verdict carried as a typed field; with
+Phi-4-mini, search and instructions have to be placed in the request,
+and it wrote the shortest courses.</p>
+<hr />
+<h4 id="teardown">Teardown</h4>
+<p>Nothing is deployed by this repository. Stop the local agents
+with:</p>
+<pre class="bash"><code>make down</code></pre>
+<p>The Foundry deployments bill per token while they exist.
+<code>make destroy</code> in maf-azure-research-loop deletes the
+resource group and purges the account.</p>
+<hr />
+<h4 id="summary">Summary</h4>
+<p>The goal of this article was to compare one research, judge and
+course loop built natively on Google Cloud, AWS and Azure. The key to
+the solution was keeping the prompts, the <code>JudgeFeedback</code>
+schema, the three-round limit and A2A 1.x the same on every stack, so
+the framework, the model and the search route are what differ. The
+five-topic results were:</p>
+<ul>
+<li>🟢 15 of 15 runs exited 0 and wrote a course, with no crashes or
+remote failures in the outputs or the agent logs.</li>
+<li>🟢 Strands with Nova 2 Lite had the lowest median, 17.0 s; ADK with
+Gemini 35.7 s; MAF with Phi-4-mini 42.2 s.</li>
+<li>🟢 ADK defines the three agents in 63 lines, against 100 for Strands
+and 125 for MAF.</li>
+<li>⚠️ The judge passed 14 of 15 topics on the first round, so the retry
+path ran once, on GCP.</li>
+<li>⚠️ Azure's content filter blocked the first search for Curling; the
+rephrased retry went through.</li>
+<li>❌ Hosted Phi-4-mini makes no tool calls and rejects a JSON schema,
+so the MAF researcher and judge need code the other two stacks get from
+the framework.</li>
+</ul>
+<p>Scope: one workstation on 2026-12-01, Python 3.14.7 with all three
+stacks in one interpreter, Vertex AI location <code>global</code>,
+Bedrock in us-east-1, Azure AI Foundry in eastus2 with
+<code>Phi-4-mini-instruct</code> version 1 at GlobalStandard capacity 20
+and <code>gpt-4.1-mini</code> at capacity 50. One run per topic per
+stack, five topics, agents and orchestrators on the workstation calling
+each cloud's model over the internet. Each stack uses a different model,
+so the times compare framework and model together, and the model's
+searches and verdicts vary from run to run.</p>
+<p>The strategy for comparing native cloud agent configurations was
+validated with an incremental step by step approach.</p>
+<hr />
+<h4 id="references">References</h4>
+<ul>
+<li><a
+href="https://github.com/xbill9/multicloud-agent-loop">multicloud-agent-loop</a>:
+the code and the run outputs in this article</li>
+<li><a
+href="https://github.com/xbill9/multi-agent-loop">multi-agent-loop</a>:
+the ADK original</li>
+<li><a
+href="https://github.com/xbill9/strands-bedrock-research-loop">strands-bedrock-research-loop</a>:
+the AWS port</li>
+<li><a
+href="https://github.com/xbill9/maf-azure-research-loop">maf-azure-research-loop</a>:
+the Azure port</li>
+<li><a href="https://github.com/google/adk-python">Agent Development
+Kit</a></li>
+<li><a href="https://github.com/strands-agents/harness-sdk">Strands
+Agents</a></li>
+<li><a href="https://github.com/microsoft/agent-framework">Microsoft
+Agent Framework</a></li>
+<li><a
+href="https://dev.to/aws-builders/porting-an-adk-research-and-judge-loop-to-strands-on-bedrock-agentcore-with-a2a-1x-209j">Porting
+an ADK Research and Judge Loop to Strands on Bedrock AgentCore, With A2A
+1.x</a></li>
+<li><a
+href="https://dev.to/xbill/porting-an-adk-research-and-judge-loop-to-microsoft-agent-framework-on-azure-with-phi-4-mini-16jg">Porting
+an ADK Research and Judge Loop to Microsoft Agent Framework on Azure,
+With Phi-4-mini</a></li>
+</ul>
+</body>
+</html>
