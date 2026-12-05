@@ -1,0 +1,2 @@
+The same research and judge loop on three native agent stacks: Google ADK with Gemini on Vertex AI, Strands Agents with Amazon Nova 2 Lite on Bedrock, and Microsoft Agent Framework with Phi-4-mini on Azure AI Foundry. All three speak A2A 1.x and run from one repository on plain python3.
+Each stack took the same five topics end to end: 15 of 15 runs wrote a course, and Strands on Nova 2 Lite had the lowest median at 17.0 s.
